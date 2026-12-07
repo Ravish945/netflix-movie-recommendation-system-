@@ -1,0 +1,12 @@
+{
+  "total_ratings": 24053764,
+  "unique_users": 470758,
+  "unique_movies": 4499,
+  "date_min": "1999-11-11",
+  "date_max": "2005-12-31",
+  "movies_catalog_count": 27278,
+  "matched_movie_ids": 4405,
+  "unmatched_movie_ids": 94,
+  "matched_rating_share": 0.9900115009027277,
+  "sparsity": 0.988642850481331
+}

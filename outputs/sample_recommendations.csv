@@ -1,0 +1,31 @@
+user_id,rank,movie_id,title,genres,release_year,predicted_rating,train_rating_count,historical_mean_rating
+1663888,1,3290,Soft Toilet Seats (1999),Comedy,1999,4.8803,27273,4.404
+1663888,2,1832,Heaven's Burning (1997),Action|Drama,1997,4.8562,16918,3.603
+1663888,3,241,Fluke (1995),Children|Drama,1995,4.8148,17105,4.158
+1663888,4,199,"Umbrellas of Cherbourg, The (Parapluies de Cherbourg, Les) (1964)",Drama|Musical|Romance,1964,4.7259,17082,3.893
+1663888,5,1466,Donnie Brasco (1997),Crime|Drama,1997,4.7245,16064,3.744
+1663888,6,2129,"Saltmen of Tibet, The (Salzmänner von Tibet, Die) (1997)",Documentary,1997,4.6366,1575,4.163
+1663888,7,1291,Indiana Jones and the Last Crusade (1989),Action|Adventure,1989,4.5987,1937,4.142
+1663888,8,2430,Mighty Joe Young (1949),Adventure|Children|Drama,1949,4.5884,23635,4.111
+1663888,9,1208,Apocalypse Now (1979),Action|Drama|War,1979,4.5541,1765,4.004
+1663888,10,4364,"Trio, The (Trio, Das) (1998)",Drama|Romance,1998,4.5393,12912,3.69
+305344,1,3269,Forever Young (1992),Drama|Romance|Sci-Fi,1992,3.4083,6056,4.006
+305344,2,1798,Hush (1998),Thriller,1998,3.2971,37731,3.971
+305344,3,3153,"7th Voyage of Sinbad, The (1958)",Action|Adventure|Fantasy,1958,3.2646,8850,3.981
+305344,4,2848,"Othello (Tragedy of Othello: The Moor of Venice, The) (1952)",Drama,1952,3.184,8744,4.022
+305344,5,4302,"King Is Alive, The (2000)",Drama,2000,3.1609,24244,3.846
+305344,6,1744,Firestorm (1998),Action|Adventure|Thriller,1998,3.1597,31126,3.824
+305344,7,3954,Just Looking (1999),Comedy,1999,3.1352,7672,3.906
+305344,8,2873,Lulu on the Bridge (1998),Drama|Mystery|Romance,1998,3.128,2943,3.581
+305344,9,3605,King Creole (1958),Crime|Drama|Musical,1958,3.1016,34144,4.171
+305344,10,504,No Escape (1994),Action|Drama|Sci-Fi,1994,3.0797,1664,4.061
+2118461,1,3456,"Color of Paradise, The (Rang-e khoda) (1999)",Drama,1999,5.0,2497,4.671
+2118461,2,825,Regular Guys (Echte Kerle) (1996),Comedy|Romance,1996,4.9893,2922,4.109
+2118461,3,454,"Firm, The (1993)",Drama|Thriller,1993,4.9876,1154,3.933
+2118461,4,3079,Mansfield Park (1999),Comedy|Drama|Romance,1999,4.9516,25655,4.195
+2118461,5,138,"Neon Bible, The (1995)",Drama,1995,4.9386,2794,3.942
+2118461,6,2114,"Outsiders, The (1983)",Drama,1983,4.9342,4501,4.447
+2118461,7,3444,Bloodsport (1988),Action,1988,4.9206,4708,4.516
+2118461,8,4179,Pixote (1981),Drama,1981,4.9043,1260,4.064
+2118461,9,3593,Battlefield Earth (2000),Action|Sci-Fi,2000,4.8804,1803,4.238
+2118461,10,46,How to Make an American Quilt (1995),Drama|Romance,1995,4.8783,3503,3.806

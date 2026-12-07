@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+data/combined_data_1.txt
+data/combined_data_1.txt.zip
+data/movies.csv
+data/*.parquet
+outputs/models/
+outputs/*.html
+*.egg-info/
+.DS_Store

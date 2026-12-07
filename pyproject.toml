@@ -1,0 +1,9 @@
+[project]
+name = "netflix-svd-recommender"
+version = "1.0.0"
+description = "Netflix Prize Movie Recommendation System using EDA and SVD Collaborative Filtering"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -1,0 +1,744 @@
+{
+  "dataset_summary": {
+    "total_ratings": 24053764,
+    "unique_users": 470758,
+    "unique_movies": 4499,
+    "date_min": "1999-11-11",
+    "date_max": "2005-12-31",
+    "movies_catalog_count": 27278,
+    "matched_movie_ids": 4405,
+    "unmatched_movie_ids": 94,
+    "matched_rating_share": 0.9900115009027277,
+    "sparsity": 0.988642850481331
+  },
+  "core_dataset": {
+    "raw_ratings": 24053764,
+    "core_ratings": 12365267,
+    "retention_pct": 51.41,
+    "core_users": 68093,
+    "core_movies": 1828,
+    "core_density_pct": 9.934,
+    "core_sparsity_pct": 90.066
+  },
+  "split": {
+    "train_full": 9865058,
+    "test": 2500209,
+    "val": 1016606
+  },
+  "model_comparison": [
+    {
+      "model": "BiasBaseline",
+      "rmse": 0.903,
+      "mae": 0.7096,
+      "r2": 0.2808,
+      "precision@10": 0.0415,
+      "recall@10": 0.0233,
+      "ndcg@10": 0.0354,
+      "hit_rate@10": 0.3335,
+      "coverage@10": 0.1111,
+      "evaluated_users": 2000,
+      "train_time_sec": 1.53
+    },
+    {
+      "model": "UserCenteredTruncatedSVD(k=50)",
+      "rmse": 0.9271,
+      "mae": 0.7335,
+      "r2": 0.2419,
+      "precision@10": 0.2744,
+      "recall@10": 0.1493,
+      "ndcg@10": 0.311,
+      "hit_rate@10": 0.919,
+      "coverage@10": 0.1575,
+      "evaluated_users": 2000,
+      "train_time_sec": 4.44
+    },
+    {
+      "model": "Bias+TruncatedSVD(k=50)",
+      "rmse": 0.8761,
+      "mae": 0.684,
+      "r2": 0.3231,
+      "precision@10": 0.0795,
+      "recall@10": 0.0444,
+      "ndcg@10": 0.0849,
+      "hit_rate@10": 0.527,
+      "coverage@10": 0.1581,
+      "evaluated_users": 2000,
+      "train_time_sec": 5.73
+    },
+    {
+      "model": "FunkSVD(k=16)",
+      "rmse": 0.8334,
+      "mae": 0.6488,
+      "r2": 0.3874,
+      "precision@10": 0.067,
+      "recall@10": 0.0377,
+      "ndcg@10": 0.0695,
+      "hit_rate@10": 0.4305,
+      "coverage@10": 0.3556,
+      "evaluated_users": 2000,
+      "train_time_sec": 28.17
+    },
+    {
+      "model": "FunkSVD(k=32)",
+      "rmse": 0.8294,
+      "mae": 0.6449,
+      "r2": 0.3934,
+      "precision@10": 0.0739,
+      "recall@10": 0.0418,
+      "ndcg@10": 0.0765,
+      "hit_rate@10": 0.467,
+      "coverage@10": 0.413,
+      "evaluated_users": 2000,
+      "train_time_sec": 44.83
+    },
+    {
+      "model": "FunkSVD(k=64)",
+      "rmse": 0.8281,
+      "mae": 0.6436,
+      "r2": 0.3953,
+      "precision@10": 0.0748,
+      "recall@10": 0.0419,
+      "ndcg@10": 0.0782,
+      "hit_rate@10": 0.4845,
+      "coverage@10": 0.4261,
+      "evaluated_users": 2000,
+      "train_time_sec": 100.38
+    }
+  ],
+  "best_model_name": "FunkSVD(k=64)",
+  "final_model_metrics": {
+    "model": "FunkSVD(k=64)",
+    "rmse": 0.8228,
+    "mae": 0.6398,
+    "r2": 0.4029,
+    "precision@10": 0.0838,
+    "recall@10": 0.047,
+    "ndcg@10": 0.0895,
+    "hit_rate@10": 0.5095,
+    "coverage@10": 0.4026,
+    "evaluated_users": 2000
+  },
+  "sample_users": [
+    {
+      "user_profile": {
+        "user_id": 1663888,
+        "rating_count": 1043,
+        "mean_rating": 3.512,
+        "top_genres": [
+          {
+            "genre": "Drama",
+            "count": 489,
+            "mean_rating": 3.5276073619631902
+          },
+          {
+            "genre": "Comedy",
+            "count": 355,
+            "mean_rating": 3.4
+          },
+          {
+            "genre": "Action",
+            "count": 175,
+            "mean_rating": 3.5485714285714285
+          },
+          {
+            "genre": "Thriller",
+            "count": 174,
+            "mean_rating": 3.586206896551724
+          },
+          {
+            "genre": "Romance",
+            "count": 156,
+            "mean_rating": 3.4294871794871793
+          },
+          {
+            "genre": "Crime",
+            "count": 123,
+            "mean_rating": 3.5772357723577235
+          }
+        ],
+        "favorite_watched_movies": [
+          {
+            "movie_id": 3654,
+            "title": "Guns of Navarone, The (1961)",
+            "genres": "Action|Adventure|Drama|War",
+            "rating": 5
+          },
+          {
+            "movie_id": 2194,
+            "title": "Untouchables, The (1987)",
+            "genres": "Action|Crime|Drama",
+            "rating": 5
+          },
+          {
+            "movie_id": 3541,
+            "title": "Third World Cop (1999)",
+            "genres": "Action",
+            "rating": 5
+          },
+          {
+            "movie_id": 907,
+            "title": "Gay Divorcee, The (1934)",
+            "genres": "Comedy|Musical|Romance",
+            "rating": 5
+          },
+          {
+            "movie_id": 2857,
+            "title": "Yellow Submarine (1968)",
+            "genres": "Adventure|Animation|Comedy|Fantasy|Musical",
+            "rating": 5
+          }
+        ]
+      },
+      "recommendations": [
+        {
+          "user_id": 1663888,
+          "rank": 1,
+          "movie_id": 3290,
+          "title": "Soft Toilet Seats (1999)",
+          "genres": "Comedy",
+          "release_year": 1999,
+          "predicted_rating": 4.8803,
+          "train_rating_count": 27273,
+          "historical_mean_rating": 4.404
+        },
+        {
+          "user_id": 1663888,
+          "rank": 2,
+          "movie_id": 1832,
+          "title": "Heaven's Burning (1997)",
+          "genres": "Action|Drama",
+          "release_year": 1997,
+          "predicted_rating": 4.8562,
+          "train_rating_count": 16918,
+          "historical_mean_rating": 3.603
+        },
+        {
+          "user_id": 1663888,
+          "rank": 3,
+          "movie_id": 241,
+          "title": "Fluke (1995)",
+          "genres": "Children|Drama",
+          "release_year": 1995,
+          "predicted_rating": 4.8148,
+          "train_rating_count": 17105,
+          "historical_mean_rating": 4.158
+        },
+        {
+          "user_id": 1663888,
+          "rank": 4,
+          "movie_id": 199,
+          "title": "Umbrellas of Cherbourg, The (Parapluies de Cherbourg, Les) (1964)",
+          "genres": "Drama|Musical|Romance",
+          "release_year": 1964,
+          "predicted_rating": 4.7259,
+          "train_rating_count": 17082,
+          "historical_mean_rating": 3.893
+        },
+        {
+          "user_id": 1663888,
+          "rank": 5,
+          "movie_id": 1466,
+          "title": "Donnie Brasco (1997)",
+          "genres": "Crime|Drama",
+          "release_year": 1997,
+          "predicted_rating": 4.7245,
+          "train_rating_count": 16064,
+          "historical_mean_rating": 3.744
+        },
+        {
+          "user_id": 1663888,
+          "rank": 6,
+          "movie_id": 2129,
+          "title": "Saltmen of Tibet, The (Salzm\u00e4nner von Tibet, Die) (1997)",
+          "genres": "Documentary",
+          "release_year": 1997,
+          "predicted_rating": 4.6366,
+          "train_rating_count": 1575,
+          "historical_mean_rating": 4.163
+        },
+        {
+          "user_id": 1663888,
+          "rank": 7,
+          "movie_id": 1291,
+          "title": "Indiana Jones and the Last Crusade (1989)",
+          "genres": "Action|Adventure",
+          "release_year": 1989,
+          "predicted_rating": 4.5987,
+          "train_rating_count": 1937,
+          "historical_mean_rating": 4.142
+        },
+        {
+          "user_id": 1663888,
+          "rank": 8,
+          "movie_id": 2430,
+          "title": "Mighty Joe Young (1949)",
+          "genres": "Adventure|Children|Drama",
+          "release_year": 1949,
+          "predicted_rating": 4.5884,
+          "train_rating_count": 23635,
+          "historical_mean_rating": 4.111
+        },
+        {
+          "user_id": 1663888,
+          "rank": 9,
+          "movie_id": 1208,
+          "title": "Apocalypse Now (1979)",
+          "genres": "Action|Drama|War",
+          "release_year": 1979,
+          "predicted_rating": 4.5541,
+          "train_rating_count": 1765,
+          "historical_mean_rating": 4.004
+        },
+        {
+          "user_id": 1663888,
+          "rank": 10,
+          "movie_id": 4364,
+          "title": "Trio, The (Trio, Das) (1998)",
+          "genres": "Drama|Romance",
+          "release_year": 1998,
+          "predicted_rating": 4.5393,
+          "train_rating_count": 12912,
+          "historical_mean_rating": 3.69
+        }
+      ]
+    },
+    {
+      "user_profile": {
+        "user_id": 305344,
+        "rating_count": 1820,
+        "mean_rating": 2.137,
+        "top_genres": [
+          {
+            "genre": "Drama",
+            "count": 877,
+            "mean_rating": 2.106043329532497
+          },
+          {
+            "genre": "Comedy",
+            "count": 616,
+            "mean_rating": 2.1525974025974026
+          },
+          {
+            "genre": "Romance",
+            "count": 292,
+            "mean_rating": 2.017123287671233
+          },
+          {
+            "genre": "Thriller",
+            "count": 290,
+            "mean_rating": 2.2620689655172415
+          },
+          {
+            "genre": "Action",
+            "count": 276,
+            "mean_rating": 2.246376811594203
+          },
+          {
+            "genre": "Crime",
+            "count": 194,
+            "mean_rating": 2.195876288659794
+          }
+        ],
+        "favorite_watched_movies": [
+          {
+            "movie_id": 1220,
+            "title": "Blues Brothers, The (1980)",
+            "genres": "Action|Comedy|Musical",
+            "rating": 5
+          },
+          {
+            "movie_id": 3065,
+            "title": "Nothing to Lose (a.k.a. Ten Benny) (1996)",
+            "genres": "Drama",
+            "rating": 5
+          },
+          {
+            "movie_id": 2372,
+            "title": "Fletch Lives (1989)",
+            "genres": "Comedy",
+            "rating": 5
+          },
+          {
+            "movie_id": 2020,
+            "title": "Dangerous Liaisons (1988)",
+            "genres": "Drama|Romance",
+            "rating": 5
+          },
+          {
+            "movie_id": 585,
+            "title": "Brady Bunch Movie, The (1995)",
+            "genres": "Comedy",
+            "rating": 5
+          }
+        ]
+      },
+      "recommendations": [
+        {
+          "user_id": 305344,
+          "rank": 1,
+          "movie_id": 3269,
+          "title": "Forever Young (1992)",
+          "genres": "Drama|Romance|Sci-Fi",
+          "release_year": 1992,
+          "predicted_rating": 3.4083,
+          "train_rating_count": 6056,
+          "historical_mean_rating": 4.006
+        },
+        {
+          "user_id": 305344,
+          "rank": 2,
+          "movie_id": 1798,
+          "title": "Hush (1998)",
+          "genres": "Thriller",
+          "release_year": 1998,
+          "predicted_rating": 3.2971,
+          "train_rating_count": 37731,
+          "historical_mean_rating": 3.971
+        },
+        {
+          "user_id": 305344,
+          "rank": 3,
+          "movie_id": 3153,
+          "title": "7th Voyage of Sinbad, The (1958)",
+          "genres": "Action|Adventure|Fantasy",
+          "release_year": 1958,
+          "predicted_rating": 3.2646,
+          "train_rating_count": 8850,
+          "historical_mean_rating": 3.981
+        },
+        {
+          "user_id": 305344,
+          "rank": 4,
+          "movie_id": 2848,
+          "title": "Othello (Tragedy of Othello: The Moor of Venice, The) (1952)",
+          "genres": "Drama",
+          "release_year": 1952,
+          "predicted_rating": 3.184,
+          "train_rating_count": 8744,
+          "historical_mean_rating": 4.022
+        },
+        {
+          "user_id": 305344,
+          "rank": 5,
+          "movie_id": 4302,
+          "title": "King Is Alive, The (2000)",
+          "genres": "Drama",
+          "release_year": 2000,
+          "predicted_rating": 3.1609,
+          "train_rating_count": 24244,
+          "historical_mean_rating": 3.846
+        },
+        {
+          "user_id": 305344,
+          "rank": 6,
+          "movie_id": 1744,
+          "title": "Firestorm (1998)",
+          "genres": "Action|Adventure|Thriller",
+          "release_year": 1998,
+          "predicted_rating": 3.1597,
+          "train_rating_count": 31126,
+          "historical_mean_rating": 3.824
+        },
+        {
+          "user_id": 305344,
+          "rank": 7,
+          "movie_id": 3954,
+          "title": "Just Looking (1999)",
+          "genres": "Comedy",
+          "release_year": 1999,
+          "predicted_rating": 3.1352,
+          "train_rating_count": 7672,
+          "historical_mean_rating": 3.906
+        },
+        {
+          "user_id": 305344,
+          "rank": 8,
+          "movie_id": 2873,
+          "title": "Lulu on the Bridge (1998)",
+          "genres": "Drama|Mystery|Romance",
+          "release_year": 1998,
+          "predicted_rating": 3.128,
+          "train_rating_count": 2943,
+          "historical_mean_rating": 3.581
+        },
+        {
+          "user_id": 305344,
+          "rank": 9,
+          "movie_id": 3605,
+          "title": "King Creole (1958)",
+          "genres": "Crime|Drama|Musical",
+          "release_year": 1958,
+          "predicted_rating": 3.1016,
+          "train_rating_count": 34144,
+          "historical_mean_rating": 4.171
+        },
+        {
+          "user_id": 305344,
+          "rank": 10,
+          "movie_id": 504,
+          "title": "No Escape (1994)",
+          "genres": "Action|Drama|Sci-Fi",
+          "release_year": 1994,
+          "predicted_rating": 3.0797,
+          "train_rating_count": 1664,
+          "historical_mean_rating": 4.061
+        }
+      ]
+    },
+    {
+      "user_profile": {
+        "user_id": 2118461,
+        "rating_count": 1753,
+        "mean_rating": 4.369,
+        "top_genres": [
+          {
+            "genre": "Drama",
+            "count": 846,
+            "mean_rating": 4.388888888888889
+          },
+          {
+            "genre": "Comedy",
+            "count": 596,
+            "mean_rating": 4.355704697986577
+          },
+          {
+            "genre": "Thriller",
+            "count": 284,
+            "mean_rating": 4.394366197183099
+          },
+          {
+            "genre": "Romance",
+            "count": 276,
+            "mean_rating": 4.427536231884058
+          },
+          {
+            "genre": "Action",
+            "count": 264,
+            "mean_rating": 4.3143939393939394
+          },
+          {
+            "genre": "Crime",
+            "count": 188,
+            "mean_rating": 4.329787234042553
+          }
+        ],
+        "favorite_watched_movies": [
+          {
+            "movie_id": 3441,
+            "title": "Red Dawn (1984)",
+            "genres": "Action|Drama|War",
+            "rating": 5
+          },
+          {
+            "movie_id": 3486,
+            "title": "Devil Girl From Mars (1954)",
+            "genres": "Sci-Fi",
+            "rating": 5
+          },
+          {
+            "movie_id": 68,
+            "title": "French Twist (Gazon maudit) (1995)",
+            "genres": "Comedy|Romance",
+            "rating": 5
+          },
+          {
+            "movie_id": 342,
+            "title": "Muriel's Wedding (1994)",
+            "genres": "Comedy",
+            "rating": 5
+          },
+          {
+            "movie_id": 2687,
+            "title": "Tarzan (1999)",
+            "genres": "Adventure|Animation|Children|Drama",
+            "rating": 5
+          }
+        ]
+      },
+      "recommendations": [
+        {
+          "user_id": 2118461,
+          "rank": 1,
+          "movie_id": 3456,
+          "title": "Color of Paradise, The (Rang-e khoda) (1999)",
+          "genres": "Drama",
+          "release_year": 1999,
+          "predicted_rating": 5.0,
+          "train_rating_count": 2497,
+          "historical_mean_rating": 4.671
+        },
+        {
+          "user_id": 2118461,
+          "rank": 2,
+          "movie_id": 825,
+          "title": "Regular Guys (Echte Kerle) (1996)",
+          "genres": "Comedy|Romance",
+          "release_year": 1996,
+          "predicted_rating": 4.9893,
+          "train_rating_count": 2922,
+          "historical_mean_rating": 4.109
+        },
+        {
+          "user_id": 2118461,
+          "rank": 3,
+          "movie_id": 454,
+          "title": "Firm, The (1993)",
+          "genres": "Drama|Thriller",
+          "release_year": 1993,
+          "predicted_rating": 4.9876,
+          "train_rating_count": 1154,
+          "historical_mean_rating": 3.933
+        },
+        {
+          "user_id": 2118461,
+          "rank": 4,
+          "movie_id": 3079,
+          "title": "Mansfield Park (1999)",
+          "genres": "Comedy|Drama|Romance",
+          "release_year": 1999,
+          "predicted_rating": 4.9516,
+          "train_rating_count": 25655,
+          "historical_mean_rating": 4.195
+        },
+        {
+          "user_id": 2118461,
+          "rank": 5,
+          "movie_id": 138,
+          "title": "Neon Bible, The (1995)",
+          "genres": "Drama",
+          "release_year": 1995,
+          "predicted_rating": 4.9386,
+          "train_rating_count": 2794,
+          "historical_mean_rating": 3.942
+        },
+        {
+          "user_id": 2118461,
+          "rank": 6,
+          "movie_id": 2114,
+          "title": "Outsiders, The (1983)",
+          "genres": "Drama",
+          "release_year": 1983,
+          "predicted_rating": 4.9342,
+          "train_rating_count": 4501,
+          "historical_mean_rating": 4.447
+        },
+        {
+          "user_id": 2118461,
+          "rank": 7,
+          "movie_id": 3444,
+          "title": "Bloodsport (1988)",
+          "genres": "Action",
+          "release_year": 1988,
+          "predicted_rating": 4.9206,
+          "train_rating_count": 4708,
+          "historical_mean_rating": 4.516
+        },
+        {
+          "user_id": 2118461,
+          "rank": 8,
+          "movie_id": 4179,
+          "title": "Pixote (1981)",
+          "genres": "Drama",
+          "release_year": 1981,
+          "predicted_rating": 4.9043,
+          "train_rating_count": 1260,
+          "historical_mean_rating": 4.064
+        },
+        {
+          "user_id": 2118461,
+          "rank": 9,
+          "movie_id": 3593,
+          "title": "Battlefield Earth (2000)",
+          "genres": "Action|Sci-Fi",
+          "release_year": 2000,
+          "predicted_rating": 4.8804,
+          "train_rating_count": 1803,
+          "historical_mean_rating": 4.238
+        },
+        {
+          "user_id": 2118461,
+          "rank": 10,
+          "movie_id": 46,
+          "title": "How to Make an American Quilt (1995)",
+          "genres": "Drama|Romance",
+          "release_year": 1995,
+          "predicted_rating": 4.8783,
+          "train_rating_count": 3503,
+          "historical_mean_rating": 3.806
+        }
+      ]
+    }
+  ],
+  "similar_movies_examples": {
+    "1905": {
+      "anchor_title": "Marie from the Bay of Angels (Marie Baie Des Anges) (1997)",
+      "neighbors": [
+        {
+          "rank": 1,
+          "movie_id": 985,
+          "title": "Small Wonders (1995)",
+          "genres": "Documentary",
+          "cosine_similarity": 0.5299,
+          "train_rating_count": 35240
+        },
+        {
+          "rank": 2,
+          "movie_id": 2452,
+          "title": "Gate II: Trespassers, The (1990)",
+          "genres": "Horror",
+          "cosine_similarity": 0.505,
+          "train_rating_count": 45723
+        },
+        {
+          "rank": 3,
+          "movie_id": 4262,
+          "title": "Scarface (1983)",
+          "genres": "Action|Crime|Drama",
+          "cosine_similarity": 0.5045,
+          "train_rating_count": 26225
+        },
+        {
+          "rank": 4,
+          "movie_id": 3864,
+          "title": "Godzilla 2000 (Gojira ni-sen mireniamu) (1999)",
+          "genres": "Action|Adventure|Sci-Fi",
+          "cosine_similarity": 0.5,
+          "train_rating_count": 19320
+        },
+        {
+          "rank": 5,
+          "movie_id": 191,
+          "title": "Scarlet Letter, The (1995)",
+          "genres": "Drama|Romance",
+          "cosine_similarity": 0.4947,
+          "train_rating_count": 35891
+        },
+        {
+          "rank": 6,
+          "movie_id": 3962,
+          "title": "Ghoulies II (1987)",
+          "genres": "Comedy|Horror",
+          "cosine_similarity": 0.4878,
+          "train_rating_count": 42412
+        },
+        {
+          "rank": 7,
+          "movie_id": 1467,
+          "title": "Salut cousin! (1996)",
+          "genres": "Comedy|Drama",
+          "cosine_similarity": 0.4547,
+          "train_rating_count": 14580
+        },
+        {
+          "rank": 8,
+          "movie_id": 3938,
+          "title": "Slumber Party Massacre, The (1982)",
+          "genres": "Horror",
+          "cosine_similarity": 0.3553,
+          "train_rating_count": 40707
+        }
+      ]
+    }
+  },
+  "total_runtime_sec": 423.2
+}

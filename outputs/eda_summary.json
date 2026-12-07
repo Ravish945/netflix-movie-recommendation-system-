@@ -1,0 +1,206 @@
+{
+  "overall": {
+    "total_ratings": 24053764,
+    "unique_users": 470758,
+    "unique_movies": 4499,
+    "mean_rating": 3.5996,
+    "median_rating": 4.0,
+    "std_rating": 1.0861,
+    "rating_distribution": {
+      "1": 1118186,
+      "2": 2439073,
+      "3": 6904181,
+      "4": 8085741,
+      "5": 5506583
+    },
+    "rating_percentages": {
+      "1": 4.65,
+      "2": 10.14,
+      "3": 28.7,
+      "4": 33.62,
+      "5": 22.89
+    }
+  },
+  "user_behavior": {
+    "ratings_per_user_mean": 51.1,
+    "ratings_per_user_percentiles": {
+      "10": 3.0,
+      "25": 8.0,
+      "50": 24.0,
+      "75": 64.0,
+      "90": 132.0,
+      "99": 340.0
+    },
+    "user_mean_rating_avg_ge10": 3.6687
+  },
+  "movie_popularity": {
+    "ratings_per_movie_mean": 5346.47,
+    "ratings_per_movie_percentiles": {
+      "10": 116.0,
+      "25": 192.0,
+      "50": 552.0,
+      "75": 2538.0,
+      "90": 11422.80000000002,
+      "99": 90643.99999999875
+    },
+    "log_popularity_rating_corr": 0.4542,
+    "top_most_rated": [
+      {
+        "movie_id": 1905,
+        "title": "Marie from the Bay of Angels (Marie Baie Des Anges) (1997)",
+        "genres": "Drama",
+        "rating_count": 193941,
+        "mean_rating": 4.153907631702425
+      },
+      {
+        "movie_id": 2152,
+        "title": "Air Bud: Golden Receiver (1998)",
+        "genres": "Children|Comedy",
+        "rating_count": 162597,
+        "mean_rating": 3.425321500396686
+      },
+      {
+        "movie_id": 3860,
+        "title": "Opportunists, The (2000)",
+        "genres": "Comedy|Crime|Drama",
+        "rating_count": 160454,
+        "mean_rating": 3.4345170578483555
+      },
+      {
+        "movie_id": 4432,
+        "title": "Sweet Smell of Success (1957)",
+        "genres": "Drama|Film-Noir",
+        "rating_count": 156183,
+        "mean_rating": 3.7553639000403374
+      },
+      {
+        "movie_id": 571,
+        "title": "Wedding Gift, The (1994)",
+        "genres": "Drama|Romance",
+        "rating_count": 154832,
+        "mean_rating": 3.9625852536943267
+      }
+    ],
+    "top_highest_rated_5k": [
+      {
+        "movie_id": 3456,
+        "title": "Color of Paradise, The (Rang-e khoda) (1999)",
+        "genres": "Drama",
+        "rating_count": 7249,
+        "mean_rating": 4.6709891019450955
+      },
+      {
+        "movie_id": 2102,
+        "title": "Steamboat Willie (1928)",
+        "genres": "Animation|Children|Comedy|Musical",
+        "rating_count": 8426,
+        "mean_rating": 4.581295988606693
+      },
+      {
+        "movie_id": 3444,
+        "title": "Bloodsport (1988)",
+        "genres": "Action",
+        "rating_count": 10027,
+        "mean_rating": 4.5160067816894385
+      },
+      {
+        "movie_id": 4427,
+        "title": "Lion in Winter, The (1968)",
+        "genres": "Drama",
+        "rating_count": 6633,
+        "mean_rating": 4.473692145333937
+      },
+      {
+        "movie_id": 1476,
+        "title": "Private Parts (1997)",
+        "genres": "Comedy|Drama",
+        "rating_count": 11829,
+        "mean_rating": 4.469693127060614
+      }
+    ]
+  },
+  "genre_trends": {
+    "top_genres_by_volume": [
+      {
+        "genre": "Drama",
+        "movie_count": 2130,
+        "total_ratings": 11450961,
+        "mean_rating": 3.5816124079018348
+      },
+      {
+        "genre": "Comedy",
+        "movie_count": 1525,
+        "total_ratings": 8452413,
+        "mean_rating": 3.601346857991913
+      },
+      {
+        "genre": "Romance",
+        "movie_count": 731,
+        "total_ratings": 3862361,
+        "mean_rating": 3.6060073100365293
+      },
+      {
+        "genre": "Thriller",
+        "movie_count": 713,
+        "total_ratings": 3328392,
+        "mean_rating": 3.5447245997466643
+      },
+      {
+        "genre": "Crime",
+        "movie_count": 433,
+        "total_ratings": 2933642,
+        "mean_rating": 3.53902964301711
+      },
+      {
+        "genre": "Action",
+        "movie_count": 593,
+        "total_ratings": 2790125,
+        "mean_rating": 3.6058581604766813
+      },
+      {
+        "genre": "Horror",
+        "movie_count": 410,
+        "total_ratings": 2646909,
+        "mean_rating": 3.7337494413294903
+      },
+      {
+        "genre": "Adventure",
+        "movie_count": 448,
+        "total_ratings": 2267227,
+        "mean_rating": 3.681438162124922
+      }
+    ],
+    "highest_rated_genres": [
+      {
+        "genre": "IMAX",
+        "movie_count": 18,
+        "total_ratings": 24994,
+        "mean_rating": 3.8263583259982394
+      },
+      {
+        "genre": "Musical",
+        "movie_count": 160,
+        "total_ratings": 1065204,
+        "mean_rating": 3.7344752742197738
+      },
+      {
+        "genre": "Horror",
+        "movie_count": 410,
+        "total_ratings": 2646909,
+        "mean_rating": 3.7337494413294903
+      },
+      {
+        "genre": "Animation",
+        "movie_count": 122,
+        "total_ratings": 630553,
+        "mean_rating": 3.7099672826867844
+      },
+      {
+        "genre": "Adventure",
+        "movie_count": 448,
+        "total_ratings": 2267227,
+        "mean_rating": 3.681438162124922
+      }
+    ]
+  }
+}
