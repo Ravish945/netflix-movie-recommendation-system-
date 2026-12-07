@@ -1,120 +1,100 @@
-# Netflix Prize Movie Recommendation System (EDA + SVD Collaborative Filtering)
+# Netflix Movie Recommendation System
 
-An end-to-end Movie Recommendation System built on the **Netflix Prize** dataset (`combined_data_1.txt.zip`) enriched with **MovieLens** title & genre metadata (`movies.csv`). The project transforms raw block-delimited rating logs into structured data, performs full-scale Exploratory Data Analysis across all **24.05 million ratings**, implements and compares linear-algebraic and regularized SVD collaborative filtering models, and serves personalized movie recommendations and latent item-similarity queries.
+Collaborative filtering recommender built on the Netflix Prize ratings dataset (`combined_data_1.txt.zip`) and MovieLens metadata (`movies.csv`). It parses the 24.05M raw ratings, runs exploratory analysis across rating, user, popularity, and genre trends, and compares linear-algebraic truncated SVD against regularized Funk SVD.
 
----
+## Quickstart
 
-## Project Structure
+Create a virtual environment and install dependencies:
 
-```text
-.
-├── data/                                   # Raw datasets & Parquet cache (gitignored)
-│   ├── combined_data_1.txt.zip
-│   ├── combined_data_1.txt
-│   ├── movies.csv
-│   └── ratings.parquet
-├── notebooks/
-│   └── Netflix_Movie_Recommendation_System.ipynb  # Executed walkthrough with inline charts
-├── outputs/                                # Generated artifacts, figures, & saved model
-│   ├── figures/
-│   │   ├── 01_rating_distribution_and_temporal_trend.png
-│   │   ├── 02_user_behavior_distributions.png
-│   │   ├── 03_movie_popularity_and_top_movies.png
-│   │   ├── 04_genre_analysis_volume_and_ratings.png
-│   │   ├── 05_genre_temporal_trends.png
-│   │   ├── 06_model_comparison_and_learning_curve.png
-│   │   └── 07_svd_recommendations_and_latent_space.png
-│   ├── models/best_svd_model.pkl
-│   ├── eda_summary.json
-│   ├── metrics.json
-│   ├── model_comparison.csv
-│   └── sample_recommendations.csv
-├── src/
-│   ├── preprocessing.py                    # Block-format parser, Parquet caching, k-core filter
-│   ├── eda.py                              # Full-dataset aggregation & EDA visualization suite
-│   ├── recommender.py                      # BiasBaseline, TruncatedSVD (svds), FunkSVD (Adam)
-│   └── evaluation.py                       # Per-user split, RMSE/MAE/R^2, Precision/Recall/NDCG@10
-├── tests/
-│   └── test_netflix_recsys.py              # Unit & integration tests
-├── recommend.py                            # CLI for user recommendations & similar movies
-├── run_pipeline.py                         # Full training, evaluation, and artifact generator
-├── pyproject.toml
-└── requirements.txt
-```
-
----
-
-## Dataset Audit & Preprocessing
-
-- **Raw Format Transformation**: `combined_data_1.txt` stores movie headers ending with `:` (`1:` through `4499:`) followed by `user_id,rating,date` rows. *(Note: Although the problem statement PDF describes colon entries as User IDs, inspecting the raw file and matching IDs against `movies.csv` confirms colon headers are Movie IDs and subsequent rows are `(user_id, rating, date)`.)*
-- **Scale**: **24,053,764** ratings (`1–5` stars) from **470,758** unique users across **4,499** movies (`1999-11-11` to `2005-12-31`, `98.86%` matrix sparsity).
-- **Metadata Alignment**: `movies.csv` contains **27,278** movies (`movieId`, `title`, `genres`). Joining on `movie_id` matches **4,405 / 4,499** rated movies, covering **99.00%** of all 24.05M ratings.
-- **Core Filtering**: Iterative k-core filtering (`min_user_ratings=100`, `min_movie_ratings=500`, `require_metadata=True`) yields a dense collaborative-filtering core of **12,365,267** ratings (`51.41%` of raw) across **68,093** users and **1,828** movies (`9.934%` density), split deterministically per user **80/20** (`9,865,058` train / `2,500,209` test).
-
----
-
-## Exploratory Data Analysis Highlights
-
-- **Rating Distribution**: Mean **`3.600`**, median **`4.0`**, std **`1.086`** (`1★: 4.65%`, `2★: 10.14%`, `3★: 28.70%`, `4★: 33.62%`, `5★: 22.89%`).
-- **User Behavior**: Heavy right-skewed activity with mean `51.1` ratings/user, median `24`, IQR `[8, 64]`, 90th percentile `132`, and 99th percentile `340`.
-- **Movie Popularity**: Strong long-tail distribution (median `552` ratings/movie vs. max `193,941`); log-popularity correlates positively with mean rating (`r = 0.454`).
-- **Genre Trends**: `Drama` (`11.45M` ratings, `2,130` titles) and `Comedy` (`8.45M` ratings, `1,525` titles) dominate volume, while `IMAX` (`3.826`), `Musical` (`3.734`), and `Horror` (`3.734`) achieve the highest average ratings.
-
-![Rating Distribution and Temporal Trend](outputs/figures/01_rating_distribution_and_temporal_trend.png)
-![Genre Analysis Volume and Ratings](outputs/figures/04_genre_analysis_volume_and_ratings.png)
-
----
-
-## Model Evaluation & Comparison
-
-All models are evaluated on the **2,500,209** held-out test ratings and full-catalog Top-10 ranking across **2,000** sampled users (`rating >= 4.0` treated as relevant):
-
-| Model | RMSE ↓ | MAE ↓ | R² ↑ | Precision@10 ↑ | NDCG@10 ↑ | HitRate@10 ↑ | Coverage@10 | Train Time |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **`FunkSVD(k=64)` (Full Train Refit)** | **`0.8228`** | **`0.6398`** | **`0.4029`** | `0.0838` | `0.0895` | `0.5095` | `0.4026` | — |
-| `FunkSVD(k=64)` (Val Split) | `0.8281` | `0.6436` | `0.3953` | `0.0748` | `0.0782` | `0.4845` | `0.4261` | `100.38s` |
-| `FunkSVD(k=32)` (Val Split) | `0.8294` | `0.6449` | `0.3934` | `0.0739` | `0.0765` | `0.4670` | `0.4130` | `44.83s` |
-| `FunkSVD(k=16)` (Val Split) | `0.8334` | `0.6488` | `0.3874` | `0.0670` | `0.0695` | `0.4305` | `0.3556` | `28.17s` |
-| `Bias+TruncatedSVD(k=50)` (`svds`) | `0.8761` | `0.6840` | `0.3231` | `0.0795` | `0.0849` | `0.5270` | `0.1581` | `5.73s` |
-| `BiasBaseline` ($\mu + b_u + b_i$) | `0.9030` | `0.7096` | `0.2808` | `0.0415` | `0.0354` | `0.3335` | `0.1111` | `1.53s` |
-| `UserCenteredTruncatedSVD(k=50)` (`svds`) | `0.9271` | `0.7335` | `0.2419` | **`0.2744`** | **`0.3110`** | **`0.9190`** | `0.1575` | `4.44s` |
-
-> **Key Insight (Rating Accuracy vs. Implicit Discovery)**: Regularized `FunkSVD(k=64)` learns rich explicit preference factors and cuts rating prediction RMSE down to **`0.8228`** (an **8.9%** improvement over the regularized Bias Baseline `0.9030`) while covering **40.26%** of the catalog in Top-10 recommendations. Conversely, `UserCenteredTruncatedSVD(k=50)` excels at full-catalog `HitRate@10` (`91.9%`) and `NDCG@10` (`0.3110`) because zero-imputing missing entries implicitly couples predicted scores with interaction likelihood/popularity.
-
-![Model Comparison and Learning Curve](outputs/figures/06_model_comparison_and_learning_curve.png)
-![SVD Recommendations and Latent Space](outputs/figures/07_svd_recommendations_and_latent_space.png)
-
----
-
-## Setup & Usage
-
-### 1. Environment Setup
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
 Place `combined_data_1.txt.zip` (or extracted `combined_data_1.txt`) and `movies.csv` inside `data/`.
 
-### 2. Run Full Pipeline (Preprocessing, EDA, SVD Training & Evaluation)
+Run the full pipeline (preprocessing, EDA charts, model training, evaluation, and sample recommendations):
+
 ```bash
 python run_pipeline.py
 ```
 
-### 3. Generate Personalized Recommendations or Similar Movies via CLI
+Query recommendations or similar movies using the saved model:
+
 ```bash
-# Top-10 personalized recommendations for user 1663888
 python recommend.py --user-id 1663888 --top-n 10
-
-# Genre-filtered recommendations
-python recommend.py --user-id 1663888 --top-n 8 --genre Action
-
-# Nearest neighbors in learned SVD latent space
+python recommend.py --user-id 2118461 --top-n 5 --genre Action
 python recommend.py --similar-to 1905 --top-n 8
 ```
 
-### 4. Run Tests & Explore Notebook
+Run tests or open the executed walkthrough notebook:
+
 ```bash
 pytest -v
 jupyter notebook notebooks/Netflix_Movie_Recommendation_System.ipynb
 ```
+
+## Repository Layout
+
+```text
+data/              Raw datasets and cached ratings.parquet (ignored in git)
+notebooks/         Executed notebook walkthrough (Netflix_Movie_Recommendation_System.ipynb)
+outputs/
+  figures/         EDA, evaluation, and latent-space plots
+  models/          Saved best_svd_model.pkl (ignored in git)
+  *.json, *.csv    Audit summaries, model metrics, and sample recommendations
+src/
+  preprocessing.py Raw stream parser, Parquet cache, movie enrichment, k-core filter
+  eda.py           Full-dataset aggregations and chart generation
+  recommender.py   BiasBaseline, TruncatedSVD (svds), FunkSVD (Sparse-BLAS Adam)
+  evaluation.py    Per-user 80/20 split, RMSE/MAE/R2, Top-K ranking metrics
+recommend.py       CLI entrypoint for inference
+run_pipeline.py    End-to-end training and evaluation script
+tests/             Unit and integration tests
+```
+
+## Dataset & Preprocessing
+
+The raw `combined_data_1.txt` file stores blocks starting with `<id>:` followed by comma-separated rating rows. Although the assignment prompt describes the colon lines as user IDs, inspecting the file and joining against `movies.csv` confirms the headers `1:` through `4499:` are movie IDs and each subsequent line is `user_id,rating,date`.
+
+- **Raw dataset:** 24,053,764 ratings (1 to 5 stars), 470,758 users, 4,499 movies, spanning 1999-11-11 to 2005-12-31 (98.86% sparse).
+- **Metadata match:** `movies.csv` (27,278 titles) matches 4,405 of the 4,499 rated movies, covering 99.00% of all ratings.
+- **Training core:** Iterative k-core filtering (`min_user_ratings=100`, `min_movie_ratings=500`, matched metadata required) retains 12,365,267 ratings (51.41%) across 68,093 users and 1,828 movies (9.934% density).
+- **Split:** Deterministic per-user 80/20 split (`9,865,058` train / `2,500,209` test, with `1,016,606` validation rows held out from train for early stopping).
+
+On first load, `src/preprocessing.py` caches the parsed ratings to `data/ratings.parquet` so subsequent runs read in roughly 2 seconds instead of re-parsing the 472 MB text file.
+
+## Exploratory Analysis
+
+Across the full 24.05M ratings, the global mean is 3.600 (median 4.0, std 1.086), with 4-star (33.62%) and 5-star (22.89%) ratings making up over half of interactions. User activity follows a heavy skew: the median user rated 24 movies while the 90th percentile is 132. Movie popularity follows a similar long tail (median 552 ratings vs. 193,941 for the most-rated title), and log popularity correlates positively with mean rating (`r = 0.454`).
+
+By genre, `Drama` (11.45M ratings across 2,130 rated titles) and `Comedy` (8.45M across 1,525 titles) dominate total volume, whereas `IMAX` (3.826), `Musical` (3.734), and `Horror` (3.734) have the highest average ratings.
+
+![Rating Distribution and Temporal Trend](outputs/figures/01_rating_distribution_and_temporal_trend.png)
+![Genre Analysis Volume and Ratings](outputs/figures/04_genre_analysis_volume_and_ratings.png)
+
+## Modeling & Results
+
+Three collaborative filtering approaches are implemented in `src/recommender.py`:
+
+1. `BiasBaselineRecommender`: alternating L2-regularized user and movie bias model (`mu + b_u + b_i`).
+2. `TruncatedSVDRecommender`: sparse matrix SVD (`scipy.sparse.linalg.svds`) fit either on user-mean-centered ratings or bias residuals.
+3. `FunkSVDRecommender`: bias-regularized matrix factorization (`mu + b_u + b_i + p_u^T q_i`) trained over observed entries using sparse-matrix Adam updates.
+
+Evaluation on the 2,500,209 held-out test ratings and full-catalog Top-10 ranking across 2,000 sampled users (treating test ratings >= 4 as relevant):
+
+| Model | RMSE | MAE | R2 | Precision@10 | NDCG@10 | HitRate@10 | Coverage@10 | Fit Time |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| FunkSVD (k=64, full train refit) | 0.8228 | 0.6398 | 0.4029 | 0.0838 | 0.0895 | 0.5095 | 0.4026 | - |
+| FunkSVD (k=64, val split) | 0.8281 | 0.6436 | 0.3953 | 0.0748 | 0.0782 | 0.4845 | 0.4261 | 100.38s |
+| FunkSVD (k=32, val split) | 0.8294 | 0.6449 | 0.3934 | 0.0739 | 0.0765 | 0.4670 | 0.4130 | 44.83s |
+| FunkSVD (k=16, val split) | 0.8334 | 0.6488 | 0.3874 | 0.0670 | 0.0695 | 0.4305 | 0.3556 | 28.17s |
+| Bias + TruncatedSVD (k=50) | 0.8761 | 0.6840 | 0.3231 | 0.0795 | 0.0849 | 0.5270 | 0.1581 | 5.73s |
+| BiasBaseline | 0.9030 | 0.7096 | 0.2808 | 0.0415 | 0.0354 | 0.3335 | 0.1111 | 1.53s |
+| UserCenteredTruncatedSVD (k=50) | 0.9271 | 0.7335 | 0.2419 | 0.2744 | 0.3110 | 0.9190 | 0.1575 | 4.44s |
+
+`FunkSVD(k=64)` reaches the lowest rating error (RMSE 0.8228, down from 0.9030 for the bias baseline) and surfaces personalized recommendations across 40.26% of the catalog. `UserCenteredTruncatedSVD(k=50)` gets higher full-catalog `HitRate@10` (0.9190) and `NDCG@10` (0.3110) because zero-imputing missing entries biases scores toward popular titles that users are more likely to watch in the test split.
+
+![Model Comparison and Learning Curve](outputs/figures/06_model_comparison_and_learning_curve.png)
+![SVD Recommendations and Latent Space](outputs/figures/07_svd_recommendations_and_latent_space.png)
